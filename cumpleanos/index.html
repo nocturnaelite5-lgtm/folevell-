@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f2">
+  <title>Una sorpresa para ti ✨</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #462c43;
+      --muted: #806c7b;
+      --pink: #ed7b91;
+      --peach: #ffd5bd;
+      --lavender: #d9cafa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      color: var(--ink);
+      font-family: ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 18%, #ffe1d3 0, transparent 28%),
+        radial-gradient(ellipse at 88% 82%, #e7ddff 0, transparent 30%),
+        linear-gradient(145deg, #fff8f3, #fff0f4 55%, #f9f4ff);
+    }
+    .sparkle { position: fixed; color: #e7a2a9; opacity: .66; pointer-events: none; animation: float 5s ease-in-out infinite; }
+    .s1 { top: 11%; left: 12%; font-size: 28px; }
+    .s2 { top: 19%; right: 13%; font-size: 20px; animation-delay: -2s; }
+    .s3 { bottom: 13%; left: 17%; font-size: 22px; animation-delay: -1s; }
+    .s4 { bottom: 18%; right: 14%; font-size: 30px; animation-delay: -3s; }
+    @keyframes float { 50% { transform: translateY(-12px) rotate(12deg); } }
+    main {
+      width: min(100%, 620px);
+      position: relative;
+      padding: clamp(30px, 7vw, 58px) clamp(20px, 7vw, 64px);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 32px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 24px 80px rgba(104, 63, 87, .13), inset 0 1px 0 #fff;
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow { margin: 0 0 12px; color: #bd7188; font-size: .77rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 500; line-height: 1.05; letter-spacing: -.045em; }
+    .intro { max-width: 390px; margin: 17px auto 30px; color: var(--muted); font-size: 1.02rem; line-height: 1.65; }
+    .heart { display: inline-block; color: var(--pink); animation: heartbeat 1.4s ease-in-out infinite; }
+    @keyframes heartbeat { 50% { transform: scale(1.22); } }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .unit { padding: 15px 5px 13px; border: 1px solid #f7e3e5; border-radius: 18px; background: linear-gradient(160deg, #fffaf9, #fff); }
+    .number { display: block; color: #69475f; font-variant-numeric: tabular-nums; font-size: clamp(1.7rem, 6vw, 2.7rem); font-weight: 750; line-height: 1.15; }
+    .label { display: block; margin-top: 5px; color: #a18b9a; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .date { margin: 19px 0 0; color: #a18b9a; font-size: .87rem; }
+    .message { display: none; animation: appear .8s ease both; }
+    .message.show { display: block; }
+    .message h1 { color: #bd5f7b; }
+    .message p { max-width: 420px; margin: 20px auto 0; color: var(--muted); font-size: 1.08rem; line-height: 1.75; }
+    .big-heart { display: block; margin: 20px 0 8px; font-size: 3.5rem; animation: heartbeat 1.4s ease-in-out infinite; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .confetti { position: fixed; top: -20px; width: 9px; height: 14px; border-radius: 3px; pointer-events: none; animation: fall var(--duration) linear forwards; }
+    @keyframes fall { to { transform: translate(var(--drift), 110vh) rotate(760deg); opacity: .15; } }
+    @media (max-width: 420px) { body { padding: 16px; } main { border-radius: 26px; } .countdown { gap: 7px; } .unit { border-radius: 14px; } .label { font-size: .61rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <span class="sparkle s1" aria-hidden="true">✦</span>
+  <span class="sparkle s2" aria-hidden="true">✧</span>
+  <span class="sparkle s3" aria-hidden="true">✧</span>
+  <span class="sparkle s4" aria-hidden="true">✦</span>
+  <main>
+    <section id="countdown-view" aria-live="polite">
+      <p class="eyebrow">Tengo una sorpresa para ti</p>
+      <h1>Se acerca tu día<br>especial <span class="heart">♥</span></h1>
+      <p class="intro">Cada segundo que pasa me acerca a celebrar a la persona más bonita de mi vida.</p>
+      <div class="countdown" aria-label="Cuenta regresiva">
+        <div class="unit"><span class="number" id="days">00</span><span class="label">Días</span></div>
+        <div class="unit"><span class="number" id="hours">00</span><span class="label">Horas</span></div>
+        <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutos</span></div>
+        <div class="unit"><span class="number" id="seconds">00</span><span class="label">Segundos</span></div>
+      </div>
+      <p class="date">11 de diciembre · guarda este momento ✨</p>
+    </section>
+    <section id="birthday-view" class="message" aria-live="assertive">
+      <span class="big-heart" aria-hidden="true">💖</span>
+      <p class="eyebrow">¡Por fin llegó tu día!</p>
+      <h1>¡Feliz cumpleaños,<br>mi amor!</h1>
+      <p>Hoy celebro tu vida y la suerte inmensa de tenerte a mi lado. Que este nuevo año te regale tanta alegría como la que tú le das a mi mundo. Te amo muchísimo. 💕</p>
+    </section>
+  </main>
+  <script>
+    // Fecha local: 10 de diciembre de 2026, a las 00:00.
+    const birthday = new Date(2026, 11, 10, 0, 0, 0);
+    const countdownView = document.getElementById('countdown-view');
+    const birthdayView = document.getElementById('birthday-view');
+    const pad = value => String(value).padStart(2, '0');
+    let celebrated = false;
+
+    function celebrate() {
+      countdownView.hidden = true;
+      birthdayView.classList.add('show');
+      if (celebrated) return;
+      celebrated = true;
+      const colors = ['#ed7b91', '#ffd17e', '#baa6ed', '#88cfbc', '#ffad91'];
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--duration', (3 + Math.random() * 4) + 's');
+        piece.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+        piece.style.animationDelay = (Math.random() * 1.6) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 8500);
+      }
+    }
+
+    function updateCountdown() {
+      const remaining = birthday.getTime() - Date.now();
+      if (remaining <= 0) { celebrate(); return; }
+      document.getElementById('days').textContent = pad(Math.floor(remaining / 86400000));
+      document.getElementById('hours').textContent = pad(Math.floor(remaining / 3600000) % 24);
+      document.getElementById('minutes').textContent = pad(Math.floor(remaining / 60000) % 60);
+      document.getElementById('seconds').textContent = pad(Math.floor(remaining / 1000) % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
